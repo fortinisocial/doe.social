@@ -11,13 +11,22 @@ function must<T extends Element>(selector: string, type: { new (): T }, root: Pa
 }
 
 // Phones keep the gallery in the text flow, under the invitation; desktop moves it to the right column.
+// Single-amount pages (scripts/single-amount-pages.mjs) also have a QR code, under the button on phones.
+// Desktop moves it under the photo, so the left column ends at the button and the right one isn't left empty.
 const wide = matchMedia("(min-width: 1024px)");
 const gallery = must("#gallery", HTMLElement);
 const invite = must(".invite", HTMLElement);
 const visuals = must("#visuals", HTMLElement);
+const qr = document.querySelector(".qr");
+const qrHome = qr?.previousElementSibling;
 function placeGallery(): void {
-	if (wide.matches) visuals.append(gallery);
-	else invite.after(gallery);
+	if (wide.matches) {
+		visuals.append(gallery);
+		if (qr) visuals.append(qr);
+	} else {
+		invite.after(gallery);
+		if (qr && qrHome) qrHome.after(qr);
+	}
 }
 placeGallery();
 wide.addEventListener("change", placeGallery);

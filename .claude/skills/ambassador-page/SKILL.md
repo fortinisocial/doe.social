@@ -86,7 +86,7 @@ Sections, top to bottom on a phone. On desktop, the text and buttons sit on the 
 
 Phones also get a **"Doar todo mês" bar** fixed at the bottom. It starts hidden and appears only once the lead sits fully above it, so the first screen never asks for money before saying what for; it scrolls to the amounts and hides while they're on screen. Its button is capped at the text column's width.
 
-**Behavior is shared TypeScript, never inline JS.** Gallery placement, the sticky bar and the lightbox live in `src/client/ambassador.ts`. The build compiles it to `public/js/ambassador.js` (wrangler's `build.command` runs `tsc -p src/client`; `public/js/` isn't committed). Every ambassador page ends with `<script type="module" src="/js/ambassador.js"></script>`. A new page reuses the same markup hooks (`#gallery`, `.invite`, `#visuals`, `#sticky`, `.lead`, `#valores`, `a.photo`, `.lightbox`); the script throws if one is missing. A change in behavior goes into that file and applies to every page at once.
+**Behavior is shared TypeScript, never inline JS.** Gallery placement, the sticky bar and the lightbox live in `src/client/ambassador.ts`. The build compiles it to `public/js/ambassador.js` (wrangler's `build.command` runs `tsc -p src/client`; `public/js/` isn't committed). Every ambassador page ends with `<script type="module" src="/js/ambassador.js"></script>`. A new page reuses the same markup hooks (`#gallery`, `.invite`, `#visuals`, `#sticky`, `.lead`, `#valores`, `a.photo`, `.lightbox`); the script throws if one is missing. An optional `.qr` (one-amount pages from `scripts/single-amount-pages.mjs`, D31) moves under the photo on desktop. A change in behavior goes into that file and applies to every page at once.
 
 **Head and sharing:**
 

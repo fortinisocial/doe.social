@@ -138,7 +138,7 @@ Feedback from the first page. Treat it as the bar to meet.
 
 ## 6. Check locally
 
-- Run `wrangler dev` (it compiles `src/client/` first). For a plain static server instead, run `tsc -p src/client` once so `public/js/ambassador.js` exists. In a worktree use `./node_modules/.bin/…`, because pnpm scripts fail there.
+- Run `pnpm dev` (`cf-wrangler dev`; it compiles `src/client/` first). For a plain static server instead, run `tsc -p src/client` once so `public/js/ambassador.js` exists. In a worktree use `./node_modules/.bin/…`, because pnpm scripts fail there.
 - Run the checks: `vp check` (format + type-aware lint), `tsc --noEmit`, `tsc -p src/client --noEmit` and `vp test`. `pnpm check` runs all four.
 - Check at 390, 820, 1100 and 1400px wide. Photos must stay inside the margins (no bleed that cuts people), and the logo row must fit on one line at 360px.
 - Tab through the page: every logo, photo and button should show the soft focus ring.
@@ -149,7 +149,7 @@ Feedback from the first page. Treat it as the bar to meet.
 ## 7. Ship (after the user's OK)
 
 - Stage explicit paths only. Use one-line semantic commit subjects in English. Push to `main`.
-- Run `wrangler deploy` (deploys are manual).
+- Run `pnpm run deploy` (deploys are manual): it builds with `cf-wrangler build` and deploys with `cf deploy --prebuilt`, so it needs `cf auth login`.
 - **Check the Stripe checkout from Brazil:** Portuguese, BRL, and that "cancelar a qualquer momento" matches how a donor actually cancels. Don't change Stripe settings because of how checkout looks from a browser set up abroad.
 - **Request every new asset on doe.social and expect 200.** Once, one image returned 500 in production while working locally; re-encoding it fixed it.
 - Check `doe.social/<slug>` and `/<slug>/painel` in a browser.

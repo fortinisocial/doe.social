@@ -1,3 +1,6 @@
+// Kept only for Wrangler commands that still read it: `wrangler kv`, `wrangler secret`,
+// `wrangler types`. Builds and deploys read cloudflare.config.ts and wrangler.config.ts (D30):
+// change a binding, route or setting there and here together.
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "doe-social",

@@ -279,3 +279,17 @@ The karatê project ends 2026 with no funding for 2027. The money raised here pa
 - **Rejected:** one link with all three amounts (a Stripe link for a monthly payment carries one price); the product name "Doação para a Fortini Social" (the user named it); changing the Slack/monday pipeline now (follow-up; Karatê gifts arrive there as ordinary donations, and the student name doesn't reach monday).
 - **No panel for now (user's call):** no KV campaign and no goal, so `/karate-2027/painel` doesn't exist. Add a campaign later if the user wants to track progress.
 - **Commits:** `feat: add karate-2027 donation page`.
+
+## D30 · 2026-12-12 · Deploys move from Wrangler to cf
+
+The user asked to deploy with `cf`, Cloudflare's new CLI (1.0.0-rc.7), instead of Wrangler. `cf migrate wrangler.jsonc` wrote `cloudflare.config.ts` (Worker, route, settings, the 3 secrets, the KV store with the same ID, assets) and `wrangler.config.ts` (the `src/client` build step and the `public` directory), and added `cf` as a dev dependency.
+
+- **Build with Wrangler, deploy with cf:** `pnpm run deploy` is `cf-wrangler build && cf deploy --prebuilt`.
+  - **Why not `cf build`:** `cf build` and plain `cf deploy` detect a framework before they look for a Cloudflare build tool. With `vite-plus` in `package.json`, `cf` treats the repo as a Vite+ app and runs `vp build`, which fails (`vite.config.ts` only configures the checks, D23). Nothing in the config overrides it (checked in the docs and in the `cf` source).
+  - **The workaround:** `cf-wrangler` is the program inside Wrangler that `cf` itself calls when there's no framework. It builds `.cloudflare/output/v1/`, and `--prebuilt` deploys that output without detecting anything. Both are documented flows.
+  - **Local dev:** `pnpm dev` is `cf-wrangler dev`.
+- **wrangler.jsonc stays** for the Wrangler commands that still read it (`wrangler kv`, `wrangler secret`, `wrangler types`), with a note at the top to change it and `cloudflare.config.ts` together. Its comments moved into the new config files.
+- **The migration ran with `--force`** because of untracked files unrelated to the build (`.codex/`, `DESIGN.md`, `.impeccable/`).
+- **Checked:** `cf deploy --prebuilt --dry-run` showed the same bindings as before, 72 asset files, and nothing to create. `pnpm check` passes. `pnpm dev` serves the pages and `/admin` answers 403. `/<slug>` redirects to `/<slug>/` (307), as production already did.
+- **Rejected:** adopting `@cloudflare/vite-plugin` so `vp build` builds the Worker (a bigger change that also touches the test setup; it goes against D23 keeping Vite+ to the checks); deleting `wrangler.jsonc` now (the ambassador skill's `wrangler kv key put` reads it); staying on Wrangler (the user's call).
+- **Commits:** `build: migrate deploys from wrangler to cf`.

@@ -17,16 +17,16 @@ Live donation pages for Fortini Social campaigns, served by a Cloudflare Worker 
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | `wrangler dev`, after compiling `src/client/` |
+| `pnpm dev` | `cf-wrangler dev` (Wrangler's dev server for `cf`), after compiling `src/client/` |
 | `pnpm check` | Format and type-aware lint (`vp check`), both typechecks, and the tests |
 | `pnpm test` | Tests only (`vp test`) |
 | `pnpm fmt` | Formats the code (Oxfmt, through Vite+) |
-| `pnpm run deploy` | `wrangler deploy`, also compiling `src/client/` first. Deploys are manual |
+| `pnpm run deploy` | `cf-wrangler build && cf deploy --prebuilt`, compiling `src/client/` first. Deploys are manual; needs `cf auth login` |
 
 ## Conventions
 
 - **TypeScript everywhere,** browser code included: no inline `<script>` with logic in HTML or in template strings. Browser code goes in `src/client/` and is loaded as a module from `/js/…`.
-- **Tooling is Vite+** (Oxlint, Oxfmt, Vitest). Wrangler still builds and deploys the Worker; `vite.config.ts` only configures the checks.
+- **Tooling is Vite+** (Oxlint, Oxfmt, Vitest). Wrangler builds the Worker and `cf` deploys it (`cloudflare.config.ts`, `wrangler.config.ts`); `vite.config.ts` only configures the checks.
 - **Types come from checks, never from claims.** Data from outside the program (Stripe, Dub, Cloudflare Access, KV, the cache) goes through a [Valibot](https://valibot.dev) schema where it enters, and its type is derived from that schema. There are no `as X` assertions, `x!` non-null assertions or `any`, and lint rejects them; `as const` and `satisfies` are fine. In the browser, narrow DOM elements with `instanceof` (see `must()` in `src/client/ambassador.ts`).
 - **Handlers take narrow bindings** (`src/bindings.ts`), not the generated `Env`, so tests fake exactly what the code uses. The fakes are in `test/fakes.ts`.
 - **Strict compiler flags:** `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`, `noImplicitOverride`, `noImplicitReturns` and `noFallthroughCasesInSwitch`.

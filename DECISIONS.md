@@ -260,3 +260,22 @@ The architecture review of 2026-10-03 (candidate 01) found `handleAdmin` mixing 
 - **Why:** lifecycle rules in one module, tested without forging an Access JWT. D8 (admin creates Stripe links) gets a place to go. Escaping happens once, in the view.
 - **Rejected:** shipping it together with D8 (a refactor and a behavior change in one diff); the module returning Portuguese notes (copy in domain code, tests asserting sentences); injecting Stripe/Dub ports now (revisit with D8); keeping the short link rules private to campaign setup, or in a new file over `dub.ts`; the names `campaigns.ts` and `admin.ts`.
 - **Commits:** none yet.
+
+## D29 · 2026-12-12 · Karatê 2027: its own product, three monthly links and a page at /karate-2027
+
+The karatê project ends 2026 with no funding for 2027. The money raised here pays the karatê teachers, not the office (unlike the ambassador pages, D14).
+
+- **Stripe (live, created from the CLI with the user's OK):** product `prod_VnQ8ELHzcveKkt` "Fortini – Karatê", with the user's description. Three monthly BRL prices:
+  - R$ 9,90: `price_1UlpIPGOg3j34iS8f7cMJLoP`, link `plink_1UlpIQGOg3j34iS8Q0WRVDKh` (https://donate.stripe.com/6oUcN5gIzbUvfMy7xVe7m0O)
+  - R$ 19,90: `price_1UlpIRGOg3j34iS8yEqNVaro`, link `plink_1UlpITGOg3j34iS8KiCiHxpd` (https://donate.stripe.com/14A14n4ZR8Ij7g2f0ne7m0P)
+  - R$ 29,90: `price_1UlpIUGOg3j34iS8Vf8cx2Uq`, link `plink_1UlpIVGOg3j34iS8VDDfD4hy` (https://donate.stripe.com/dRmeVdcsj2jV7g28BZe7m0Q)
+- **Link settings:** copied from the Loucas monthly links: card only (D15), `submit_type: donate`, name and phone required; Stripe always asks for the e-mail on a monthly payment. They add:
+  - **Student field:** optional text field `nomedoaluno`, labeled "Nome do aluno com quem você tem vínculo". The wording avoids matching "ligado/ligada" to the donor's gender.
+  - **Thank-you message:** "Obrigado por fazer parte! Graças a você, o tatame continua em 2027." then "Fortini Investimento Social" on its own line.
+  - **Metadata:** `campaign=karate-2027` and `cadence=monthly` on the product, prices and links, and `campaign=karate-2027` in `subscription_data`.
+- **Phone label:** Stripe's own field, so the label is fixed ("Telefone"), not "WhatsApp" (user's call). A text field labeled WhatsApp would have skipped the number check and wouldn't save the number on the customer.
+- **Page:** `public/karate-2027/`, built from the ambassador template with the same script hooks. It has the Fortini logo only and "Karatê da Fortini Social" as the invitation line. The three amounts sit in one row, with "por mês" under each amount, so "R$ 29,90" fits at 360px. There's no one-time link and no "Por que doar" office text. "Sobre o projeto" takes its facts from fortini-astro's `karate.json`.
+- **Photos:** one, from the user: `OFICINA_Karatê_Sarzedo-158.jpg` (Sarzedo). It's already 3:2, and a tighter crop would cut the raised fist or the boy at the left edge, so the main photo is the full frame. Sizes: 1200×800 at 57 KB, 1600px for the lightbox at 81 KB, and `og.webp` (1200×630, from y=60) at 41 KB; the original is 1.3 MB. With one photo the thumbnail row is gone, and the lightbox hides its arrows and counter (`body:not(:has(.more))`). No karate photo exists in fortini-astro, and the site's taekwondo photos are out (user's call).
+- **Rejected:** one link with all three amounts (a Stripe link for a monthly payment carries one price); the product name "Doação para a Fortini Social" (the user named it); changing the Slack/monday pipeline now (follow-up; Karatê gifts arrive there as ordinary donations, and the student name doesn't reach monday).
+- **No panel for now (user's call):** no KV campaign and no goal, so `/karate-2027/painel` doesn't exist. Add a campaign later if the user wants to track progress.
+- **Commits:** `feat: add karate-2027 donation page`.

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fortini Social · Karatê no tatame em 2027</title>
+<meta name="description" content="Fechamos o ano sem financiamento do projeto para o próximo ano. Com uma doação mensal, você ajuda a manter os professores de karatê da Fortini Social no tatame em 2027." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://doe.social/karate-2027" />
+<meta property="og:title" content="Karatê no tatame em 2027 · Fortini Social" />
+<meta property="og:description" content="Fechamos o ano sem financiamento do projeto para o próximo ano. Com uma doação mensal, você ajuda a manter os professores de karatê da Fortini Social no tatame em 2027." />
+<!-- 1200×630 crop of the main photo: the card WhatsApp shows when the link is shared. -->
+<meta property="og:image" content="https://doe.social/karate-2027/img/og.webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" href="/fonts/neris-light.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/neris-semibold.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face { font-family: Neris; src: url(/fonts/neris-light.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Neris; src: url(/fonts/neris-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+	--teal: #1e7387;
+	--focus: rgb(30 115 135 / 0.7);
+	--teal-hover: #145566;
+	--teal-press: #0b3a46;
+	--tint: #c9f4f5;
+	--ink: #111827;
+	--text: #374151;
+	--muted: #4b5563;
+	/* 6.07:1 on white: AA with margin for 13–14px light text; still a step lighter than --muted (7.56:1). */
+	--note: #56637a;
+	--line: #e2e7e9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-synthesis: none; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: Neris, Nunito, "Segoe UI", sans-serif; font-weight: 300; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--tint); color: var(--ink); }
+h1, h2, p, figure { margin: 0; }
+a { color: var(--teal); }
+
+.page { overflow-x: clip; padding: 1.5rem 0 6rem; }
+.wrap { margin: 0 auto; max-width: 36rem; padding: 0 1.25rem; }
+
+.brands { display: flex; align-items: center; gap: 0.875rem; }
+.brands a { display: block; border-radius: 0.25rem; }
+.brands img { display: block; width: auto; }
+.brands .fortini { height: 56px; }
+
+.invite { margin-top: 1.5rem; color: var(--teal); font-size: 1.125rem; font-weight: 600; line-height: 1.5rem; }
+
+.hero { margin-top: 0.75rem; }
+.hero a { display: block; border-radius: 0.75rem; overflow: hidden; cursor: zoom-in; outline: 1px solid rgb(0 0 0 / 0.08); outline-offset: -1px; }
+/* A 3:2 crop tight on the group (img/tenis-hero.webp); the lightbox opens the uncropped photo. */
+.hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+/* Every photo names its workshop, so the main caption never reads as the whole gallery's. */
+.gallery figcaption { margin-top: 0.375rem; color: var(--note); font-size: 0.875rem; line-height: 1.25rem; }
+.more figcaption { font-size: 0.8125rem; line-height: 1.125rem; }
+/* The city only fits on one line when the row is wide; the lightbox always shows the full caption. */
+.more { container-type: inline-size; }
+.more .where { display: none; }
+@container (min-width: 500px) { .more .where { display: inline; } }
+
+h1 { margin-top: 1.5rem; font-weight: 600; font-size: 2rem; line-height: 2.375rem; letter-spacing: -0.025em; text-wrap: balance; }
+.lead { margin-top: 0.875rem; color: var(--text); font-size: 1.125rem; line-height: 1.75rem; text-wrap: pretty; }
+
+.how { margin-top: 2rem; }
+h2 { font-weight: 600; font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.015em; text-wrap: balance; }
+.how p { margin-top: 0.625rem; max-width: 65ch; color: var(--muted); font-size: 1.0625rem; line-height: 1.75rem; text-wrap: pretty; }
+
+.give { margin-top: 2rem; scroll-margin-top: 1.5rem; }
+.amounts { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+/* Every amount is the same filled button: no amount is singled out (no "sugerido" for now). */
+.amounts a {
+	display: flex; flex-direction: column; align-items: center; justify-content: center;
+	min-height: 4.25rem;
+	border-radius: 0.5rem;
+	background: var(--teal); color: #fff;
+	box-shadow: 0 6px 14px -6px rgb(30 115 135 / 0.6);
+	font-size: 1.25rem; font-weight: 600; line-height: 1.5rem; text-decoration: none; white-space: nowrap;
+	transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.amounts a small { font-size: 0.8125rem; font-weight: 300; line-height: 1rem; }
+@media (hover: hover) { .amounts a:hover { background: var(--teal-hover); } }
+.amounts a:active { transform: scale(0.97); background: var(--teal-press); }
+
+.micro { margin-top: 0.75rem; color: var(--note); font-size: 0.875rem; line-height: 1.25rem; text-align: center; }
+.micro span { white-space: nowrap; }
+.once { margin-top: 1.25rem; font-size: 1rem; line-height: 1.5rem; text-align: center; }
+/* The link wraps as a unit, onto its own line, never mid-phrase. */
+.once a { display: inline-block; font-weight: 600; text-underline-offset: 0.2em; transition: color 150ms ease-out; }
+@media (hover: hover) { .once a:hover { color: var(--teal-hover); } }
+.once a:active { color: var(--teal-press); }
+.trust { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; line-height: 1.375rem; text-align: center; text-wrap: balance; }
+/* Each credential stays whole when the line wraps. */
+.trust span { white-space: nowrap; }
+/* Credentials link to their proof, quietly: same gray, a thin underline. */
+.trust a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) { .trust a:hover { color: var(--teal); } }
+
+/* A caption hugs its own photo; the gap to the next row is wider, so the main caption never reads as the thumbnails'. */
+.more { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.more a { display: block; border-radius: 0.5rem; overflow: hidden; cursor: zoom-in; outline: 1px solid rgb(0 0 0 / 0.08); outline-offset: -1px; }
+.more img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform 300ms ease-out; }
+@media (hover: hover) { .more a:hover img, .hero a:hover img { transform: scale(1.03); } .hero img { transition: transform 300ms ease-out; } }
+
+footer { margin-top: 2.5rem; color: var(--note); font-size: 0.8125rem; line-height: 1.375rem; text-align: center; }
+footer a { color: inherit; }
+
+/* Phones: a bar that jumps to the amounts. It waits until the reason to give (the lead) has been read, and leaves once the amounts are on screen. */
+.sticky {
+	position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+	padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+	background: rgb(255 255 255 / 0.94);
+	box-shadow: 0 -1px 0 var(--line);
+	transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease-out;
+}
+.sticky a { display: flex; max-width: 33.5rem; margin: 0 auto; align-items: center; justify-content: center; height: 3.25rem; border-radius: 0.5rem; background: var(--teal); color: #fff; font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+.sticky a:active { background: var(--teal-press); }
+.sticky[data-hidden] { transform: translateY(110%); opacity: 0; pointer-events: none; }
+
+@media (min-width: 1024px) {
+	.page { padding: 2.5rem 0 4rem; }
+	.wrap { max-width: 76rem; padding: 0 2rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+	.brands { grid-column: 1 / -1; }
+	.brands .fortini { height: 72px; }
+	.text { grid-column: 1; grid-row: 2; }
+	.visuals { grid-column: 2; grid-row: 2; padding-top: 2.25rem; }
+	.more { margin-top: 1.5rem; gap: 0.75rem; }
+	h1 { font-size: 2.75rem; line-height: 3.125rem; }
+	.lead { font-size: 1.25rem; line-height: 2rem; }
+	.amounts { grid-template-columns: repeat(3, minmax(0, 10rem)); }
+	.micro, .once, .trust { text-align: left; }
+	.sticky { display: none; }
+	footer { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.amounts a, .sticky, .more img, .hero img { transition: none; }
+	.amounts a:active { transform: none; }
+	.more a:hover img, .hero a:hover img { transform: none; }
+}
+
+/* Lightbox, as on the live page. */
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.92); }
+.lb-figure { display: flex; flex-direction: column; align-items: center; }
+.lightbox img { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 10rem); width: auto; height: auto; border-radius: 0.5rem; }
+/* The same workshop label as on the page, under the photo. */
+.lb-caption { margin-top: 0.75rem; padding: 0 1rem; color: rgb(255 255 255 / 0.88); font-size: 0.9375rem; line-height: 1.375rem; text-align: center; text-wrap: balance; }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.14); color: #fff; cursor: pointer; }
+.lb-btn svg { width: 1.5rem; height: 1.5rem; }
+.lb-close { top: 1rem; right: 1rem; }
+.lb-prev, .lb-next { bottom: 1.25rem; }
+.lb-prev { left: calc(50% - 4.5rem); }
+.lb-next { right: calc(50% - 4.5rem); }
+/* A single photo: no arrows, no "1 / 1". */
+body:not(:has(.more)) :is(.lb-prev, .lb-next, .lb-count) { display: none; }
+.lb-count { position: absolute; bottom: 2.1rem; left: 0; right: 0; text-align: center; font-size: 0.875rem; font-weight: 600; pointer-events: none; }
+@media (min-width: 768px) {
+	.lightbox img { max-width: calc(100vw - 10rem); max-height: calc(100dvh - 8.5rem); }
+	.lb-prev, .lb-next { bottom: auto; top: calc(50% - 1.5rem); }
+	.lb-prev { left: 1.5rem; }
+	.lb-next { right: 1.5rem; }
+	.lb-count { bottom: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+	<div class="wrap">
+		<div class="brands">
+			<a href="https://fortini.org.br?utm_source=doe.social&amp;utm_medium=referral&amp;utm_campaign=karate-2027&amp;utm_content=header-logo" title="Fortini Social: 10 anos transformando vidas"><img class="fortini" src="img/fortini-10-anos.webp" alt="Fortini Social, 10 anos transformando vidas" width="179" height="72" /></a>
+		</div>
+
+		<div class="text">
+			<p class="invite">Karatê da Fortini Social</p>
+
+			<div class="gallery" id="gallery">
+				<figure class="hero">
+					<a class="photo" href="img/full/karate-sarzedo.webp"><img src="img/karate-sarzedo-hero.webp" alt="Alunos da oficina de karatê, de quimono e faixa branca, treinando golpes em dupla numa sala da escola" width="1200" height="800" /></a>
+					<figcaption>Oficina de Karatê em Sarzedo</figcaption>
+				</figure>
+			</div>
+
+			<h1>Mantenha o karatê no tatame em 2027</h1>
+			<p class="lead">Fechamos o ano sem financiamento do projeto para o próximo ano. Com uma doação mensal, você ajuda a manter os professores de karatê da Fortini Social no tatame em 2027.</p>
+
+			<section class="how">
+				<h2>Sobre o projeto</h2>
+				<p>O karatê chegou à Fortini Social em 2025, com 240 vagas gratuitas para estudantes de 6 a 18 anos de escolas públicas de Mário Campos, Sarzedo e Belo&nbsp;Horizonte. As aulas são no contraturno escolar e trabalham foco, autodomínio e respeito.</p>
+			</section>
+
+			<section class="give" id="valores" aria-labelledby="valores-titulo">
+				<h2 id="valores-titulo">Escolha o valor que cabe no seu orçamento</h2>
+				<div class="amounts">
+					<a href="https://donate.stripe.com/6oUcN5gIzbUvfMy7xVe7m0O" target="_blank" rel="noopener">R$ 9,90<small>por mês</small></a>
+					<a href="https://donate.stripe.com/14A14n4ZR8Ij7g2f0ne7m0P" target="_blank" rel="noopener">R$ 19,90<small>por mês</small></a>
+					<a href="https://donate.stripe.com/dRmeVdcsj2jV7g28BZe7m0Q" target="_blank" rel="noopener">R$ 29,90<small>por mês</small></a>
+				</div>
+				<p class="micro"><span>Cartão de crédito</span>&nbsp;· <span>pagamento seguro via Stripe</span>&nbsp;· <span>cancele quando quiser</span></p>
+				<p class="trust"><span><a href="https://selodoar.org/certificado-fortini-investimento-social/?utm_source=doe.social&amp;utm_medium=referral&amp;utm_campaign=karate-2027&amp;utm_content=trust-selo-doar" target="_blank" rel="noopener">Selo Doar</a></span>&nbsp;· <span><a href="https://www.otempo.com.br/sports/especializados/2024/12/16/ong-e-destaque-no-premio-do-esporte-mineiro-2024-saiba-os-detalhes?utm_source=doe.social&amp;utm_medium=referral&amp;utm_campaign=karate-2027&amp;utm_content=trust-esporte-mineiro" target="_blank" rel="noopener">1º lugar no Prêmio do Esporte Mineiro 2024</a></span>&nbsp;· <span><a href="https://premiomelhores.org/resultado-minas-gerais?utm_source=doe.social&amp;utm_medium=referral&amp;utm_campaign=karate-2027&amp;utm_content=trust-melhores-ongs" target="_blank" rel="noopener">Finalista do Prêmio Melhores ONGs 2025</a></span></p>
+			</section>
+		</div>
+
+		<div class="visuals" id="visuals"></div>
+
+		<footer>
+			Fortini Investimento Social · CNPJ 26.628.632/0001-98 ·
+			<a href="https://fortini.org.br?utm_source=doe.social&amp;utm_medium=referral&amp;utm_campaign=karate-2027&amp;utm_content=footer-site" target="_blank" rel="noopener">fortini.org.br</a> ·
+			<a href="https://www.instagram.com/fortinisocial/?utm_source=doe.social&amp;utm_medium=referral&amp;utm_campaign=karate-2027&amp;utm_content=footer-instagram" target="_blank" rel="noopener">@fortinisocial</a>
+		</footer>
+	</div>
+</main>
+
+<div class="sticky" id="sticky" data-hidden><a href="#valores">Doar todo mês</a></div>
+
+<dialog class="lightbox" aria-label="Fotos">
+	<button class="lb-btn lb-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+	<figure class="lb-figure"><img alt="" /><figcaption class="lb-caption"></figcaption></figure>
+	<button class="lb-btn lb-prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+	<button class="lb-btn lb-next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+	<p class="lb-count" aria-live="polite"></p>
+</dialog>
+
+<!-- Gallery, sticky bar and lightbox: src/client/ambassador.ts, compiled by the build. -->
+<script type="module" src="/js/ambassador.js"></script>
+</body>
+</html>

@@ -259,7 +259,7 @@ The architecture review of 2026-10-03 (candidate 01) found `handleAdmin` mixing 
 - **Decided:** a new `src/campaign-setup.ts` for create, edit and delete. It takes raw form strings and returns typed outcomes; `views/admin.ts` turns them into Portuguese text. `dub.ts` is deepened in place into the short link module. Tests keep the `fetch` stubs. Behavior doesn't change, and create gets tests before any code moves.
 - **Why:** lifecycle rules in one module, tested without forging an Access JWT. D8 (admin creates Stripe links) gets a place to go. Escaping happens once, in the view.
 - **Rejected:** shipping it together with D8 (a refactor and a behavior change in one diff); the module returning Portuguese notes (copy in domain code, tests asserting sentences); injecting Stripe/Dub ports now (revisit with D8); keeping the short link rules private to campaign setup, or in a new file over `dub.ts`; the names `campaigns.ts` and `admin.ts`.
-- **Commits:** none yet.
+- **Commits:** `feat: add natal donation page with per-nucleo links and qr codes`.
 
 ## D29 · 2026-12-12 · Karatê 2027: its own product, three monthly links and a page at /karate-2027
 
@@ -304,3 +304,17 @@ The user asked for subpages with a single amount and a QR code: `/karate-2027/1`
 - **Routing:** static files are served before the Worker, so `/karate-2027/1/` doesn't reach the KV lookup; `/karate-2027/1` redirects to the trailing slash like every static page.
 - **Rejected:** copying the pages by hand (they'd drift from the main page); a QR pointing to the subpage itself (one more step before checkout); query strings like `?valor=1` (the page is static and the user asked for paths).
 - **Commits:** `feat: add single-amount karate-2027 pages with qr codes`.
+
+## D32 · 2026-12-18 · Natal 2026: one page, a link and a QR code per núcleo, attributed by Stripe link
+
+Ana (Fortini) asked for a Christmas pilot with families, starting 2026-12-18 at 19h: one donation page, monthly R$ 9,90 / 19,90 / 29,90, one trackable link and QR code per núcleo, and no generic URL shortener, so families trust the link. Five núcleos at first, then two more the same day. The karatê links cover every school in their city.
+
+- **Stripe (live, created from the CLI with the user's OK):** product `prod_Vpk8vro5VRUemY` "Doação para a Fortini Social" (same donor-facing name as the ambassador product, separate for reporting), with a Natal description and the Fortini image. Three monthly BRL prices: `price_1Uo4duGOg3j34iS817jRHO0N` (R$ 9,90), `price_1Uo4dvGOg3j34iS8gtSDQJbF` (R$ 19,90), `price_1Uo4dwGOg3j34iS8OGtMfolL` (R$ 29,90).
+- **24 payment links, three per núcleo:** `geral` (the main page), `sarzedo-tenis`, `sarzedo-karate`, `mario-campos-karate`, `contagem-sandra-rocha`, `contagem-padre-camargos`, `contagem-judo` and `betim-taekwondo`. Each has `metadata.nucleo` and `metadata.campaign=natal-2026`, copied to `subscription_data.metadata`, so every subscription carries its núcleo. Settings copied from the karatê links (D29): card only, name and phone required, the optional "Nome do aluno com quem você tem vínculo" field, and a Natal thank-you message. The link codes are in `scripts/natal-pages.mjs`.
+  - **`submit_type: donate`:** links created without it get a `buy.stripe.com` URL. Setting it moves the same link to `donate.stripe.com`, which reads better to families and is what `ambassador.ts` tags with `client_reference_id`.
+  - **Count by núcleo:** `stripe subscriptions search --live --query "metadata['campaign']:'natal-2026'"`, grouped by `metadata.nucleo`.
+- **Pages:** `public/natal/index.html` (the `geral` links) is the main page, built from the karatê page. `scripts/natal-pages.mjs` builds `public/natal/<núcleo>/index.html` from it, with that núcleo's links and photo, and writes a QR code per núcleo page to `public/natal/qr/<núcleo>.{svg,png}`. The QR points to the núcleo page with a trailing slash, not to checkout, because there are three amounts to choose from. **Edit the main page, then rerun the script.**
+- **Copy:** Ana's campaign text and her WhatsApp art ("Um presente que dura o ano todo", "Faça parte dessa rede"). Facts from `fortini.json`.
+- **Photos:** a real photo from each núcleo (user's call), from the "Registro de Fotos e Vídeos" shared drive, cropped as in the ambassador skill (hero 1200×800, `og` 1200×630, full 1600px). The main page uses the Sandra Rocha percussão photo. Padre Camargos runs judô in the photo found (E.E. Padre Camargos, April 2026). Betim's is the whole Petrovale group at night, so faces are small. Ana validates them all.
+- **Rejected:** three links plus `client_reference_id` per núcleo (the reference lives only on the Checkout Session, so counting needs a script; with one link set per núcleo, each subscription carries it); query strings like `?src=sarzedo-tenis` (paths read better on print); QR codes straight to checkout (three amounts); Ana's art as the main image (the user preferred a real photo).
+- **Commits:** `feat: add natal donation page with per-nucleo links and qr codes`.
